@@ -15,7 +15,7 @@ Data/Analytics Engineer (3+ years) who makes metrics trustworthy enough for exec
 
 ## Experience
 
-### VNG Corporation — Data Engineer · *Sep 2025 – Present*
+### VNG Corporation — Data Engineer · *Oct 2025 – Present*
 
 **Engineering Productivity Data Platform (TPMF):** owned end to end, from spec to production. A 36-KPI platform for three orgs (software delivery, tech support/security, HR), commissioned for top management.
 
@@ -28,13 +28,13 @@ Data/Analytics Engineer (3+ years) who makes metrics trustworthy enough for exec
 
 **Other:** `Odoo`-to-ATS migration pipeline with reconciliation controls; `Python`/`Boto3` automation for `AWS Glue` jobs; `PostgreSQL`/`Hasura` partitioning and `pg_cron` maintenance; `Malloy` semantic layer for natural-language querying in IPay.
 
-### LEGO Manufacturing Vietnam — Data Analyst · *Sep 2024 – Aug 2025*
+### LEGO Manufacturing Vietnam — Data Analyst · *Nov 2024 – Oct 2025*
 
 - Reverse-engineered `UKG` timesheet data to resolve a high-stakes overtime calculation conflict (legal 300h/year cap vs. pay policy vs. shift break rules). The logic was adopted factory-wide as the standard OT calculation, ahead of a global system fix still pending a year later.
 - Mentored a non-technical successor to full ownership of the PPC HR `Power BI` reporting system. It ran uninterrupted for 6+ months after handover.
 - Delivered workforce reporting (headcount, turnover, D&I, L&D, overtime, absenteeism) and monthly executive summaries for senior leadership.
 
-### ITL Corporation — Data Analyst · *Aug 2023 – Sep 2024* · HR Management Trainee · *Feb 2022 – Aug 2023*
+### ITL Corporation — Data Analyst · *Aug 2023 – Nov 2024* · HR Management Trainee · *Feb 2022 – Aug 2023*
 
 - Built the HR data pipeline from `MSSQL`/`PostgreSQL` sources into a warehouse and `Power BI`. Ran recruiting-market analysis from scraped job listings and co-built an internal AI assistant (`OpenAI API`, `Langchain`).
 

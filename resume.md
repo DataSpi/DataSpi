@@ -31,7 +31,7 @@ toc: true
 
 ## VNG Corporation - Data Engineer
 
-*Sep 2025- Now (1yr)*
+*Oct 2025 - Now (1yr 2m)*
 
 **Technical Core:** `Python`, `PostgreSQL`, `dbt`, `Trino`, `AWS Glue`, `Hasura`, `Claude` / `MCP`.
 
@@ -56,7 +56,7 @@ toc: true
 
 ## LEGO Manufacturing Vietnam - Data Analyst
 
- *Sep 2024 - Aug 2025 (1yr)*
+ *Nov 2024 - Oct 2025 (1yr)*
 
 - Reverse-engineered `UKG` timesheet data to resolve a high-stakes overtime calculation conflict (legal 300h/year cap vs. LEGO's actual pay policy vs. shift-based break rules); presented the logic to C&B leadership and cross-functional DA teams (Packing, Moulding), and it was adopted as the standard OT calculation used factory-wide — ahead of a global system fix that remained pending over a year later.
 - Mentored a non-technical successor to full ownership of the PPC HR `Power BI` reporting system through a 3-week hands-on training program and detailed documentation; the system ran uninterrupted for 6+ months post-handover, and I remained the trusted technical advisor for two successive report owners after leaving LEGO.
@@ -71,7 +71,7 @@ toc: true
 
 ### Data Analyst
 
-*Aug 2023 - Sep 2024 (1yr 1m)*
+*Aug 2023 - Nov 2024 (1yr 3m)*
 
 - Conducted comprehensive analyses and generated detailed reports using data from the HRMS database.
 - Developed a comprehensive data pipeline spanning database, data warehouse, and reporting phases using `MSSQL` and `PostgreSQL`.
