@@ -25,45 +25,7 @@ toc: true
 ---
 <br />
 
-> Data/Analytics Engineer with 3+ years of experience turning raw operational data into trusted, well-modeled datasets for analytics. Strong in `Python`, `SQL`, `PostgreSQL`, `BigQuery`, `dbt`, and `AWS Glue`, with hands-on delivery of dimensional data models, tested ELT pipelines, and a self-service semantic layer (`Malloy`). Proven ability to bridge engineering and business stakeholders — having worked as both a BI/HR analyst and a data engineer — to deliver data products people actually trust and use, and to mentor non-technical teammates into full ownership of the systems I build.
-
-<a id="projects-section"></a>
-
-# 🏗️ Highlighted Projects
-
-> More details on my project, visit [Projects](https://dataspi.github.io/DataSpi/projects/)
-
-### 1. Real Estate Analytics Platform
-
-*Sep 2025 – Present*
-
-Built and now operate an end-to-end analytics engineering pipeline for Vietnam's real estate market (~200K+ for-sale & rental listings across HCMC & Hanoi), following a medallion architecture on `BigQuery`: async scrapers land raw listings, `dbt` staging models deduplicate and clean into a silver layer, and `dbt` mart models build a gold layer surfaced through a `Malloy` semantic layer for self-service metrics. Data quality is enforced with `dbt` schema tests plus custom singular tests (e.g. negative price/area, price-per-m² outliers). The pipeline runs on a scheduled, fail-fast orchestrator with logging, and results are published via an interactive `Looker Studio` dashboard and detailed analysis reports.
-
-**Tech stack:** `Python`, `BigQuery`, `dbt`, `Malloy`, `curl_cffi`, `BeautifulSoup`, `Google Looker Studio`
-[GitHub](https://github.com/DataSpi/scrape-batdongsan-data), [Publication](https://spyno.substack.com/p/i-xem-chung-cu-cung-tho-so-p2)
-
-### 2. CI/CD-Orchestrated Logistics Reporting Pipeline
-
-*Nov 2025 – Present*
-
-Built an event-driven ELT pipeline on `GitHub Actions` for two freight-forwarding clients (retail & food logistics), replacing manual daily reporting. Scheduled workflows scrape order/booking data into `BigQuery` bronze tables, then automatically trigger a chained workflow (`workflow_run`) that runs `dbt build` for silver/mart models, followed by a report workflow that pushes milestone and TEU reports to stakeholders — a full scrape-to-report pipeline with zero manual intervention. Engineered a reusable composite action for secrets/env provisioning across pipelines, plus failure-artifact capture (`upload-artifact`) and manual `workflow_dispatch` triggers for on-demand reruns and debugging.
-
-**Tech stack:** `Python`, `GitHub Actions` (CI/CD, cron & event-driven orchestration), `dbt`, `BigQuery`, `Google Sheets API`
-[GitHub](https://github.com/DataSpi/silky_project)
-
-### 3. Building an Internal AI Assistant *(Sep 2023 - Present)*
-
-Internal assistant for policy and knowledge lookup, letting employees retrieve company information in natural language. `OpenAI API`, `Langchain`, `Pinecone` - [GitHub](https://github.com/DataSpi/itl-inno-award-2023)
-
-### 4. Labor Market Analysis from Job Listing Sites *(Aug 2023 - Present)*
-
-Automated job posting collection and analysis to track hiring trends in Vietnam's data job market. `Python`, `Selenium`, `BeautifulSoup` - [GitHub](https://github.com/DataSpi/scraping-jobs),  [Publication](https://spyno.substack.com/p/thi-truong-tuyen-dung-cac-jobs-ve)
-
-### 5. Employee Mental Health & Stress Survey Analytics *(Aug 2023 - Sep 2023)*
-
-Analyzed employee and manager survey data to compare stress and mental health perceptions across cohorts. `Pandas`, `Google Forms` — [Project Link](https://www.notion.so/Survey-about-Mental-Health-Stress-status-of-ITL-Employees-Aug2023-a4e3286b13f34e5a933361d19f796e76?pvs=21)
-
----
+> Data/Analytics Engineer (3+ years) who makes metrics trustworthy enough for executives and AI agents to act on. I take a KPI from a vague spec to a production number: pressure-test the definition against how teams actually work and what the source data can support, model it once (`dbt`, `PostgreSQL`, `BigQuery`), and serve that single definition to dashboards, executive reports and LLM agents (`Claude`, `MCP`, semantic layers). At VNG I owned a 36-KPI engineering-productivity platform end to end — from negotiating scope with the Digital Transformation Office to running it in production — and caught the data traps (unit mismatches, outlier-skewed averages, survivor bias) that would have shipped wrong numbers. My background as an HR/BI analyst before engineering is why business stakeholders trust me to challenge their definitions.
 
 # 💻 Work experience
 
@@ -71,12 +33,20 @@ Analyzed employee and manager survey data to compare stress and mental health pe
 
 *Sep 2025- Now (1yr)*
 
-**Technical Core:** `Python`, `PostgreSQL`, `dbt`, `MetricFlow`, `AWS Glue`, `Hasura`, `Lightdash`.
+**Technical Core:** `Python`, `PostgreSQL`, `dbt`, `Trino`, `AWS Glue`, `Hasura`, `Claude` / `MCP`.
 
-**Key Projects & Impact:**
+**Engineering Productivity Data Platform (TPMF)** — owned end to end, from spec to production. A KPI platform for three orgs (software delivery, tech support/security, HR), commissioned by the Digital Transformation Office for top management.
 
-- Engineering Productivity Data Platform (TPMF): Designed a Kimball star-schema warehouse (a shared KPI-snapshot fact plus atomic-grain detail facts for drill-down) covering 45 engineering KPIs across three orgs (software delivery, QA/testing, People/HR), implemented as a `dbt` project on `PostgreSQL` with staging → intermediate → gold (mart) layers and KPI logic centralized in a `dbt` Semantic Layer (`MetricFlow`, incl. ratio/derived metrics). Built `Python` ETL for both file-based sources (Excel/CSV loaders into a raw landing schema) and live API sources (`GitLab`, `GitHub`, `SonarCloud`, an internal OAuth2 Service Desk API), with `dbt` schema and custom singular data-quality tests, running as cron pipelines on dedicated internal servers.
-- Surfaced the modeled metrics through a read-only `MCP` server for natural-language querying in Claude, a `Lightdash` BI layer reading the marts directly, and an automated monthly executive report (self-contained offline HTML + `PPTX`).
+- **Scoped by evidence, not by spec:** working sessions with each team showed that 9 of the 45 KPIs had no existing process, no source log (e.g. "% of tickets using AI" with nothing recording AI use) or no agreed definition. I made the case to the DTO and re-scoped to 36 KPIs that could actually be measured, so the dashboard didn't open with numbers nobody trusted.
+- **Turned paper definitions into ones that match how teams work:** e.g. "merges per developer per release" was really counting the few leads who press merge, so I redefined it with the business on commit authorship (Oct value 2.96 → 18.96). I also separated "release" (code merged to `master`) from "production change" (ServiceDesk change ticket) instead of letting one ambiguous word drive two KPIs.
+- **Caught statistical traps before they reached management:** a numerator in people over a denominator in FTE (adoption showing 200%, fixed by splitting the capacity model in the schema); a 90-day pipeline re-run wrecking an average (re-scoped the metric and reconciled to the business's own script: 350 pipelines / 34 scans / 361s median, exact match); closed-only denominators that reward teams for sitting on overdue reviews (survivor bias); SLA cut-off rules under which some incidents could never fail. I also flagged benchmarks that the new logic made always-green, so the business could reset them.
+- **One definition, every consumer:** 23 `Python` loaders across ~10 sources (`GitLab`, `GitHub`, `Jira`, `OpenProject`, `SonarQube`, ServiceDesk/ESB and GRC APIs, Excel pulled from SharePoint via Microsoft Graph) feed a Kimball `dbt` warehouse on `PostgreSQL` (25 staging / 20 intermediate / 22 mart models, atomic grain only). Every KPI formula is defined once as code and compiled to SQL for both `PostgreSQL` and `Trino`, so the monthly executive report (HTML + `PPTX`) and the `Claude` agent skills that answer KPI questions in natural language always return the same number.
+- **Made the dashboard AI-native:** instead of a static BI tool, users ask `Claude` for the monthly report and get the same official tiles, then drill down in conversation (by team, project, person, period) and have the agent read and analyse the detail. Agent skills are generated from the same semantic layer and query role-scoped `Trino` catalogs on the data lake, so every answer uses the official definition, states the real data period behind the number, and only touches data the user is allowed to see.
+- **Built for production and for trust:** marts publish to the company data lake in a single transaction, with source-vs-target reconciliation before commit and rollback on mismatch. Role-based access is scoped per org and per metric, secrets come from `Vault`, and the platform has run logs, a source-freshness mart, `dbt` schema/singular/unit tests and 300+ `pytest` tests in CI.
+- **Let the business verify the numbers themselves:** a UAT portal mocks 9 production-only APIs (same paths, auth and pagination) so testers can edit fake data and re-run the pipeline, plus auto-generated workbooks that let the business recompute each KPI by hand and flag any mismatch with the dashboard.
+
+**Other work at VNG:**
+
 - Data Platform & Migration: Designed and operated an `Odoo-to-ATS` data migration pipeline with reconciliation controls to maintain data integrity and prevent data loss at go-live.
 - ETL/ELT Automation: Developed `Python` + `Boto3` automation for `AWS Glue` jobs, reducing manual operations and improving pipeline stability and run-time consistency.
 - Managed `PostgreSQL`/`Hasura` workloads, including automated monthly partitioning, custom SQL functions, and scheduled maintenance (`pg_cron`) to keep query latency stable as data volume grew.
@@ -121,6 +91,40 @@ Analyzed employee and manager survey data to compare stress and mental health pe
 
 ---
 
+<a id="projects-section"></a>
+
+# 🏗️ Highlighted Projects
+
+> More details on my project, visit [Projects](https://dataspi.github.io/DataSpi/projects/)
+
+### 1. Real Estate Analytics Platform
+
+*Sep 2025 – Present*
+
+Built and now operate an end-to-end analytics engineering pipeline for Vietnam's real estate market (540K+ scraped for-sale & rental listing records across HCMC & Hanoi), following a medallion architecture on `BigQuery`: async scrapers land raw listings, `dbt` staging models deduplicate and clean into a silver layer, `dbt` snapshots (SCD2) track each listing's price changes over time, and `dbt` mart models build a gold layer surfaced through a `Malloy` semantic layer for self-service metrics. Data quality is enforced with `dbt` schema tests plus custom singular tests (e.g. negative price/area, price-per-m² outliers). The pipeline runs on a scheduled, fail-fast orchestrator with logging, and results are published via an interactive `Looker Studio` dashboard and detailed analysis reports.
+
+**Tech stack:** `Python`, `BigQuery`, `dbt`, `Malloy`, `curl_cffi`, `BeautifulSoup`, `Google Looker Studio`
+[GitHub](https://github.com/DataSpi/scrape-batdongsan-data), [Publication](https://spyno.substack.com/p/i-xem-chung-cu-cung-tho-so-p2)
+
+### 2. CI/CD-Orchestrated Logistics Reporting Pipeline
+
+*Nov 2025 – Present*
+
+Built an event-driven ELT pipeline on `GitHub Actions` for two freight-forwarding clients (retail & food logistics), replacing manual daily reporting. Scheduled workflows scrape order/booking data into `BigQuery` bronze tables, then automatically trigger a chained workflow (`workflow_run`) that runs `dbt build` for silver/mart models, followed by a report workflow that pushes milestone and TEU reports to stakeholders — a full scrape-to-report pipeline with zero manual intervention. Engineered a reusable composite action for secrets/env provisioning across pipelines, plus failure-artifact capture (`upload-artifact`) and manual `workflow_dispatch` triggers for on-demand reruns and debugging.
+
+**Tech stack:** `Python`, `GitHub Actions` (CI/CD, cron & event-driven orchestration), `dbt`, `BigQuery`, `Google Sheets API`
+[GitHub](https://github.com/DataSpi/silky_project)
+
+### 3. Building an Internal AI Assistant *(Sep 2023 - Present)*
+
+Internal assistant for policy and knowledge lookup, letting employees retrieve company information in natural language. `OpenAI API`, `Langchain`, `Pinecone` - [GitHub](https://github.com/DataSpi/itl-inno-award-2023)
+
+### 4. Labor Market Analysis from Job Listing Sites *(Aug 2023 - Present)*
+
+Automated job posting collection and analysis to track hiring trends in Vietnam's data job market. `Python`, `Selenium`, `BeautifulSoup` - [GitHub](https://github.com/DataSpi/scraping-jobs),  [Publication](https://spyno.substack.com/p/thi-truong-tuyen-dung-cac-jobs-ve)
+
+---
+
 # 🛠 Skills
 
 ## 🔭 Technical Skills
@@ -128,21 +132,27 @@ Analyzed employee and manager survey data to compare stress and mental health pe
 ### Analytics Engineering
 
 * Dimensional Modeling (Star Schema), Medallion Architecture (Bronze/Silver/Gold), Data Warehouse & Data Marts
-* ETL/ELT Pipelines, `dbt` (models, schema & custom data quality tests), Semantic Modeling (`Malloy`)
+* ETL/ELT Pipelines, `dbt` (models, schema, singular & unit tests), Semantic Modeling (`Malloy`, `MetricFlow`, code-defined metric layers compiled to `PostgreSQL`/`Trino` SQL)
+* Metric definition & governance: KPI scoping with business owners, source reconciliation, role-based data access, data freshness monitoring
+
+### AI & LLM Integration
+
+* Serving governed metrics to LLM agents: `Claude` agent skills and `MCP` server over a code-defined semantic layer (one KPI definition shared by reports and agents), `OpenAI API`, `Langchain`, `Pinecone`
 
 ### Data & Programming
 
 * Advanced `SQL` (`PostgreSQL`, `BigQuery`, `MSSQL`)
 * `Python` (`pandas`, `BeautifulSoup`, `Selenium`, `matplotlib`, `plotly`)
+* API Integration: REST APIs, `OAuth2`, `Google Sheets API`, `Google Forms API`
 
 ### Data Platform & CI/CD
 
-* `PostgreSQL`, `BigQuery`, `dbt`, `AWS Glue`, `Airflow`, `pg_cron`, `Git`, `Hasura`
+* `GCP` (`BigQuery`), `AWS Glue`, `PostgreSQL`, `Trino`, `dbt`, `Airflow`, `pg_cron`, `Git`, `Hasura`, `Vault`, `Jenkins`
 * `GitHub Actions` (scheduled & event-driven workflow orchestration, dbt-in-CI, secrets management, reusable composite actions)
 
 ### Business Analytics
 
-* `Power BI`, `DAX`, KPI Development, Executive Reporting, Self-service Analytics
+* `Power BI`, `DAX`, `Looker Studio`, `Lightdash`, KPI Development, Executive Reporting, Self-service Analytics
 
 ### Collaboration
 
@@ -165,6 +175,6 @@ Analyzed employee and manager survey data to compare stress and mental health pe
 
 ### Bachelor Degree
 
-- Human Resources Management - University of Economics HCMC - *(Sep 2018 - Dec 2021)*
+- Human Resources Management - University of Economics HCMC - *(Sep 2018 - Dec 2021)* - Graduated with Distinction
 
 ---
