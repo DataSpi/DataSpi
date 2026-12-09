@@ -19,7 +19,7 @@ Data/Analytics Engineer (3+ years) who makes metrics trustworthy enough for exec
 
 **Engineering Productivity Data Platform (TPMF):** owned end to end, from spec to production. A 36-KPI platform for three orgs (software delivery, tech support/security, HR), commissioned by the Digital Transformation Office for top management.
 
-- **Scoped by evidence, not by spec:** working sessions with each team showed that 9 of the 45 requested KPIs had no existing process, no source log or no agreed definition. I made the case to the DTO and re-scoped to 36 KPIs that could actually be measured.
+- **Scoped by evidence, not by spec:** found that 9 of the 45 requested KPIs had no source data or agreed definition; convinced the sponsors to cut them and ship 36 measurable ones.
 - **Aligned definitions with actual team operations:** rewrote KPIs whose paper definition didn't match real workflows, and caught data traps (unit mismatches, outlier-skewed averages, survivor bias) before they reached management.
 - **One definition, every consumer:** incremental, idempotent `Python` ingestion (upserts over a rolling window) from ~10 API and file sources into a Kimball `dbt` warehouse on `PostgreSQL`. Each KPI is defined once as code and compiled to `PostgreSQL`/`Trino` SQL, so the executive report and the AI agents always return the same number.
 - **Made the dashboard AI-native:** users ask `Claude` for the monthly report and get the official tiles, then drill down in conversation (by team, project, person) and let the agent read and analyse the numbers. Agents read only through the governed semantic layer, so every answer uses the official definition, the correct data period and only the data the user's role allows.
