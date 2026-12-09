@@ -21,7 +21,7 @@ Data/Analytics Engineer (3+ years) who makes metrics trustworthy enough for exec
 
 - **Scoped by evidence, not by spec:** working sessions with each team showed that 9 of the 45 requested KPIs had no existing process, no source log or no agreed definition. I made the case to the DTO and re-scoped to 36 KPIs that could actually be measured.
 - **Aligned definitions with actual team operations:** rewrote KPIs whose paper definition didn't match real workflows, and caught data traps (unit mismatches, outlier-skewed averages, survivor bias) before they reached management.
-- **One definition, every consumer:** `Python` ingestion from ~10 API and file sources into a Kimball `dbt` warehouse on `PostgreSQL`. Each KPI is defined once as code and compiled to `PostgreSQL`/`Trino` SQL, so the executive report and the AI agents always return the same number.
+- **One definition, every consumer:** incremental, idempotent `Python` ingestion (upserts over a rolling window) from ~10 API and file sources into a Kimball `dbt` warehouse on `PostgreSQL`. Each KPI is defined once as code and compiled to `PostgreSQL`/`Trino` SQL, so the executive report and the AI agents always return the same number.
 - **Made the dashboard AI-native:** users ask `Claude` for the monthly report and get the official tiles, then drill down in conversation (by team, project, person) and let the agent read and analyse the numbers. Agents read only through the governed semantic layer, so every answer uses the official definition, the correct data period and only the data the user's role allows.
 - **Met VNG's production and security standards:** CI/CD via `Jenkins`, secrets in `Vault`, Change Advisory Board approval (security/pen test, risk assessment, rollback runbook), and role-based access per org and per metric.
 - **Engineered DataOps and data quality:** run logs, `Teams` failure alerts, `Elementary` anomaly detection and test reports, freshness checks, and `dbt`/`pytest` tests in CI.
@@ -40,7 +40,7 @@ Data/Analytics Engineer (3+ years) who makes metrics trustworthy enough for exec
 
 ## Selected Projects
 
-- **Real Estate Analytics Platform** *(Sep 2025 – Present)*: medallion pipeline on `BigQuery` for 540K+ scraped HCMC & Hanoi listing records: `dbt` silver/gold layers with SCD2 price history and custom data-quality tests, `Malloy` semantic layer, `Looker Studio` dashboard. [GitHub](https://github.com/DataSpi/scrape-batdongsan-data)
+- **Real Estate Analytics Platform** *(Sep 2025 – Present)*: medallion pipeline on `BigQuery` for 540K+ scraped HCMC & Hanoi listing records: incremental `dbt` models with idempotent re-runs and SCD2 price history and custom data-quality tests, `Malloy` semantic layer, `Looker Studio` dashboard. [GitHub](https://github.com/DataSpi/scrape-batdongsan-data)
 - **CI/CD-Orchestrated Logistics Reporting** *(Nov 2025 – Present)*: event-driven `GitHub Actions` ELT for two freight-forwarding clients: scrape to `BigQuery`, chained `dbt build`, automated stakeholder reports, with zero manual steps. [GitHub](https://github.com/DataSpi/silky_project)
 
 ## Skills
